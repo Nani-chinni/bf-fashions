@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <style>
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid black;
+            text-align: center;
+            line-height: 40px;
+            cursor: pointer;
+        }
+
+        .profile-details {
+            display: none;
+            position: absolute;
+            right: 20px;
+            top: 60px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            background-color: white;
+            width: 200px;
+            box-shadow: 0px 0px 10px gray;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-icon" onclick="toggleProfile()">
+    👤
+</div>
+
+<!-- Profile Details -->
+<div id="profileBox" class="profile-details">
+    <p><b>Name:</b> Bhargavi</p>
+    <p><b>Email:</b> example@gmail.com</p>
+    <p><b>Phone:</b> 9876543210</p>
+</div>
+
+<script>
+    function toggleProfile() {
+        var box = document.getElementById("profileBox");
+        if (box.style.display === "block") {
+            box.style.display = "none";
+        } else {
+            box.style.display = "block";
+        }
+    }
+</script>
+</body>
+</html>

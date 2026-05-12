@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Bhagi Fashions</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="details">
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="logo" href="index.html">BF</a>
+      <div class="nav-center">
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input id="searchInput" type="search" placeholder="Search product, brand or category">
+          <div id="searchResults" class="search-results"></div>
+        </div>
+        <div class="category-nav"><a href="clothing.html">Clothing</a>
+          <a href="living.html">Living</a><a href="electronics.html">Electronics</a>
+          <a href="beauty.html">Beauty</a><a href="footwear.html">Footwear</a>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon" type="button" aria-label="Profile">
+          <i class="fa-regular fa-user"></i>
+        </button><button class="nav-icon" type="button" aria-label="Wishlist">
+          <i class="fa-regular fa-heart" onclick="toggleheart(this)"></i>
+          <em id="wishlistCount">0</em>
+        </button><button class="nav-icon" type="button" aria-label="Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <em id="cartCount">0</em>
+        </button></div></nav>
+  </header>
+  <main id="productDetails" class="details-shell"></main>
+  <footer class="footer"><section><h3>About</h3><p>Bhagi Fashions (BF) is a frontend-only shopping experience.</p></section><section><h3>FAQ</h3><p>Search, filter, wishlist and cart work without redirects.</p></section><section><h3>Contact</h3><p><i class="fa-regular fa-envelope"></i> support@bhagifashions.com<br><i class="fa-solid fa-phone"></i> +91 98765 43210</p></section><section><h3>Returns</h3><p>Easy 7 day returns.</p></section><section><h3>Shipping</h3><p>Fast shipping across India.</p></section><section><h3>Location</h3><p><i class="fa-solid fa-location-dot"></i> Bhagi Fashions<br>Sarojinidevi<br>Andhra Pradesh<br>India</p></section><section><h3>Social</h3><div class="social-icons"><span><i class="fa-brands fa-instagram"></i></span><span><i class="fa-brands fa-facebook-f"></i></span><span><i class="fa-brands fa-x-twitter"></i></span><span><i class="fa-brands fa-youtube"></i></span></div></section><section><h3>Newsletter</h3><form class="newsletter"><input type="email" placeholder="Email address"><button type="button">Subscribe</button></form></section></footer>
+  <script src="script.js"></script>
+</body>
+</html>

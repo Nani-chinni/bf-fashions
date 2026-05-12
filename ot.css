@@ -1,0 +1,65 @@
+h1{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color: blue;
+    text-align: center;
+    padding: 22px;;
+    margin:auto;
+    font-size:35px;
+    width: 300px; ;
+
+    
+}
+input{
+    width: 100px;
+    padding:8px;
+    margin-top:5px;
+    font: size 15px; ;
+}
+button{
+    color:red;
+    width: 100px;
+    padding: 10px;
+    font-size: medium;
+    border-radius: 6px;
+}
+button:active{
+    transform:scale(0.95)
+}
+img{
+    size: 25pc;
+    width: 200px;
+}
+video{
+    size: 35pc;
+    width: 300px; 
+    height: 300px;
+}
+.student-list{
+    width: 300px;
+    padding: 20px;
+    border: 5px solid black;
+    margin: 10px;
+    background-color: lightgray;
+    box-shadow: 0 4px 8px rgb(red, green, blue);
+}
+.student-list th tr{
+color: brown;
+text-align: left;
+}
+
+form{
+    border: 2px solid black;
+    height:fit-content;
+    width: 300px;
+    margin-left: 400px;
+}
+button{
+    color:red;
+    width: 100px;
+    padding: 10px;
+    font-size: medium;
+    border-radius: 6px;
+}
+button:active{
+    transform: scale(0.95);
+}

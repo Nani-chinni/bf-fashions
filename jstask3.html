@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+     body {
+        font-family: Arial;
+        text-align: center;
+        background: white;
+    }
+    h1 {
+        color:brown;
+    }
+    .container {
+        background: white;
+        padding: 20px;
+        margin: 20px auto;
+        width: 80%;
+        border-radius: 10px;
+        box-shadow: 0 0 10px gray;
+    }
+    button {
+        margin: 5px;
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 5px;
+        border: none;
+        background:blue;
+        color: white;
+    }
+    button:hover {
+        background: blue;
+    }
+    #output {
+        margin-top: 20px;
+        font-weight: bold;
+        color: green;
+    }
+
+    
+    </style>
+</head>
+<body>
+    <h1> Color Ball Operations</h1>
+
+<div class="container">
+    <p>Initial Balls: 4 Green, 5 Red, 8 Blue</p>
+
+    <button onclick="generateSequence()">Generate Sequence</button>
+    <button onclick="swipeCount()">Swipe Count</button>
+    <button onclick="encodeSequence()">Encode</button>
+    <button onclick="nonRepeating()">Non-Repeating</button>
+    <button onclick="patternMatch()">Pattern Match</button>
+    <button onclick="removeDuplicates()">Remove Duplicates</button>
+    <button onclick="rotateColors()">Rotate</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+let balls = [
+    ..."GGGG",
+    ..."RRRRR",
+    ..."BBBBBBBB"
+];
+
+// 1. Generate sequence 
+function generateSequence() {
+    let shuffled = [...balls].sort(() => Math.random() -0.5);
+    display(shuffled.join(" "));
+}
+
+// 2. Swipe Count
+function swipeCount() {
+    let count = 0;
+    for (let i = 1; i < balls.length; i++) {
+        if (balls[i] !== balls[i - 2]) count++;
+    }
+    display("Swipe Count: " + count);
+}
+
+// 3. Encode 
+function encodeSequence() {
+    let result = [];
+    let count = 1;
+
+    for (let i = 1; i < balls.length; i++) {
+        if (balls[i] === balls[i - 1]) {
+            count++;
+        } else {
+            result.push(balls[i - 1] + count);
+            count = 1;
+        }
+    }
+    result.push(balls[balls.length - 1] + count);
+
+    display(result.join(", "));
+}
+
+// 4. Non-Repeating 
+function nonRepeating() {
+    let result = [balls[0]];
+    for (let i = 1; i < balls.length; i++) {
+        if (balls[i] !== balls[i - 1]) {  
+            result.push(balls[i]);
+        }
+    }
+    display(result.join(" "));
+}
+
+// 5. Pattern Matching 
+function patternMatch() {
+    let pattern = ["R", "B"]; 
+    let found = false;
+
+    for (let i = 0; i <= balls.length - pattern.length; i++) {
+        if (balls.slice(i, i + pattern.length).join("") === pattern.join("")) {
+            found = true;
+            break;
+        }
+    }
+
+    display("Pattern RB Found: " + found);
+}
+
+// 6. Remove Duplicates 
+function removeDuplicates() {
+    let unique = [...new Set(balls)];
+    display(unique.join(" "));
+}
+
+// 7. Rotate Colors
+function rotateColors() {
+    let k = 2; 
+    let rotated = balls.slice(k).concat(balls.slice(0, k));
+    display(rotated.join(" "));
+}
+
+// display function
+function display(msg) {
+    document.getElementById("output").innerText = msg;
+}
+</script>
+
+</body>
+</html>

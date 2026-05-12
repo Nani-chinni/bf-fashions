@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2> statement</h2>
+    <p id="statement"></p>
+    <script>
+        let  a = 5 , b= 2;
+        if (a<b){
+            document.getElementById("statement").innerHTML = "a";
+        }
+        else{
+            document.getElementById("statement").innerHTML = "b";
+        }
+    </script>
+
+
+
+<h2>Check if a Number is Positive, Negative, or Zero</h2>
+
+  
+  <input type="number" id="number" placeholder="Enter a number">
+  <br>
+  <button onclick="checkNumber()">Check</button>
+
+  <div id="result"></div>
+    <script>
+    function checkNumber() {
+      let num = document.getElementById("number").value;
+      let result = document.getElementById("result");
+
+      if (num === "") {
+        result.innerText = "Please enter a number!";
+        return;
+      }
+
+      num = Number(num); 
+
+      if (num > 0) {
+        result.innerText = " The number is Positive.";
+      } else if (num < 0) {
+        result.innerText = "The number is Negative.";
+      } else {
+        result.innerText = " The number is Zero.";
+      }
+    }
+  </script>
+
+
+<h2>Check if a Year is a Leap Year</h2>
+
+  
+  <input type="number" id="year" placeholder="Enter a year">
+  <br>
+  <button onclick="checkLeapYear()">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+    function checkLeapYear() {
+      let year = document.getElementById("year").value;
+      let result = document.getElementById("result");
+
+      if (year === "") {
+        result.innerText = "Please enter a year!";
+        return;
+      }
+
+      year = Number(year);
+
+      if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {
+        result.innerText = `${year} is a Leap Year.`;
+      } else {
+        result.innerText = ` ${year} is not a Leap Year.`;
+      }
+    }
+  </script>
+
+
+<h2>Check Voting Eligibility</h2>
+
+
+  <input type="number" id="age" placeholder="Enter your age">
+
+  <br><br>
+
+  <button onclick="checkEligibility()">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+    function checkEligibility() {
+      let age = document.getElementById("age").value;
+      let result = document.getElementById("result");
+
+      if (age === "") {
+        result.innerHTML = "Please enter your age.";
+      } else if (age >= 18) {
+        result.innerHTML = " You are eligible to vote.";
+      } else {
+        result.innerHTML = "You are not eligible to vote.";
+      }
+    }
+  </script>
+
+  <h2>JavaScript If/Else Basics</h2>
+  <p id="message"></p>
+
+  <script>
+    let hour = 14; 
+    if (hour < 18) {
+      document.getElementById("message").innerHTML = "Good Day!";
+    } 
+    else {
+      document.getElementById("message").innerHTML = "Good Evening!";
+    }
+  </script>
+
+<h2>The for Loop</h2>
+
+
+
+<script>
+  
+for (let i = 1; i <= 100; i++) {
+    console.log(i);
+}
+</script>
+
+<h3>dowhile</h3>
+<p id="while"></p>
+<script>
+    let mesg =""
+   let i=0;
+    do{
+        mesg +=" <br>the number is" +i;
+        i++
+    }
+    while(i<9)
+    document.getElementById("while").innerHTML = mesg;
+</script>
+
+
+<h2>break</h2>
+<h2>The break Statement in a Loop</h2>
+
+<p>Break the loop when the loop counter is 3:</p>
+
+<p id="break"></p>
+
+<script>
+let msg= "";
+
+for (let i = 1; i < 8; i++) {
+  if (i === 6) { break; }
+  msg += "The number is " + i + "<br>";
+}
+
+document.getElementById("break").innerHTML = msg;
+</script>
+
+
+<!-----continue-->
+<h2> the continue</h2>
+<p id="continue"></p>
+<script>
+    let word =""
+    for (let i = 1; i < 15; i++){
+        if(i===11 ,i===10 ,i===5){continue}
+        word += "the number is"+i+ "<br>";
+            }
+            document.getElementById("continue").innerHTML=word;
+</script>
+
+
+
+</body>
+</html>

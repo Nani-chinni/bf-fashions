@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Myntra Clone</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f5f5f5;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 20px;
+  background:white;
+}
+
+.logo{
+  font-size:35px;
+  font-weight:900;
+  background:linear-gradient(45deg,#ff3f6c,#ff9f00);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links span{
+  margin:0 10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.search{
+  padding:8px;
+  width:220px;
+}
+
+.nav-icons span{
+  margin-left:15px;
+  cursor:pointer;
+}
+
+/* CAROUSEL */
+.carousel{
+  position:relative;
+  overflow:hidden;
+}
+
+.slides{
+  display:flex;
+  transition:0.5s;
+}
+
+.slides img{
+  width:100%;
+  height:350px;
+  object-fit:cover;
+}
+
+.prev,.next{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,0.5);
+  color:white;
+  border:none;
+  padding:10px;
+  cursor:pointer;
+}
+
+.prev{left:10px;}
+.next{right:10px;}
+
+.dots{
+  position:absolute;
+  bottom:10px;
+  width:100%;
+  text-align:center;
+}
+
+.dots span{
+  height:10px;
+  width:10px;
+  margin:5px;
+  display:inline-block;
+  background:gray;
+  border-radius:50%;
+}
+
+.dots .active{
+  background:white;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  padding:10px;
+  text-align:center;
+  border-radius:8px;
+}
+
+.card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.price{
+  color:green;
+  font-weight:bold;
+}
+
+button{
+  padding:8px;
+  margin:5px;
+  border:none;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+.buy{background:#ff3f6c;color:white;}
+.cart{background:black;color:white;}
+.wish{background:#ff9f00;color:white;}
+
+/* MODALS */
+.modal{
+  display:none;
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+  background:white;
+  margin:10% auto;
+  padding:20px;
+  width:300px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">M</div>
+
+  <div class="nav-links">
+    <span onclick="setCategory('all')">All</span>
+    <span onclick="setCategory('men')">Men</span>
+    <span onclick="setCategory('women')">Women</span>
+    <span onclick="setCategory('kids')">Kids</span>
+  </div>
+
+  <input class="search" id="search" placeholder="Search...">
+
+  <div class="nav-icons">
+    <span onclick="openProfile()">👤 Profile</span>
+    <span onclick="openWishlist()">❤️ (<span id="wish-count">0</span>)</span>
+    <span onclick="openCart()">🛒 (<span id="cart-count">0</span>)</span>
+  </div>
+</div>
+
+<!-- CAROUSEL -->
+<div class="carousel">
+  <div class="slides" id="slides">
+
+    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d">
+
+  </div>
+
+  <button class="prev" onclick="moveSlide(-1)">❮</button>
+  <button class="next" onclick="moveSlide(1)">❯</button>
+
+  <div class="dots" id="dots"></div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products" id="products"></div>
+
+<!-- PROFILE -->
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <h2>Profile</h2>
+    <p>Name: Guest User</p>
+    <p>Email: guest@myntra.com</p>
+    <button onclick="closeProfile()">Close</button>
+  </div>
+</div>
+
+<!-- WISHLIST -->
+<div id="wishModal" class="modal">
+  <div class="modal-content">
+    <h2>Wishlist</h2>
+    <div id="wish-items"></div>
+    <button onclick="closeWishlist()">Close</button>
+  </div>
+</div>
+
+<!-- CART -->
+<div id="cartModal" class="modal">
+  <div class="modal-content">
+    <h2>Checkout</h2>
+    <div id="cart-items"></div>
+    <h3>Total: ₹<span id="total"></span></h3>
+    <button onclick="placeOrder()">Place Order</button>
+    <button onclick="closeCart()">Close</button>
+  </div>
+</div>
+
+<script>
+
+/* PRODUCTS DATA */
+const items=[
+{
+name:"Men T-Shirt",
+price:499,
+category:"men",
+image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+},
+{
+name:"Men Jeans",
+price:999,
+category:"men",
+image:"https://images.unsplash.com/photo-1542272604-787c3835535d"
+},
+{
+name:"Women Dress",
+price:799,
+category:"women",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c"
+},
+{
+name:"Women Top",
+price:599,
+category:"women",
+image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f"
+},
+{
+name:"Kids Wear",
+price:399,
+category:"kids",
+image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea"
+}
+];
+
+let cartItems=[];
+let wishlist=[];
+let currentCategory="all";
+
+/* DISPLAY PRODUCTS */
+function display(data){
+const container=document.getElementById("products");
+container.innerHTML="";
+
+data.forEach(p=>{
+const div=document.createElement("div");
+div.className="card";
+
+div.innerHTML=`
+<img src="${p.image}">
+<h3>${p.name}</h3>
+<p class="price">₹${p.price}</p>
+<button class="buy">Buy</button>
+<button class="cart">Add to Cart</button>
+<button class="wish">❤️ Wishlist</button>
+`;
+
+div.querySelector(".buy").onclick=()=>{
+alert("Buying " + p.name);
+};
+
+div.querySelector(".cart").onclick=()=>{
+cartItems.push(p);
+document.getElementById("cart-count").innerText=cartItems.length;
+};
+
+div.querySelector(".wish").onclick=()=>{
+wishlist.push(p);
+document.getElementById("wish-count").innerText=wishlist.length;
+};
+
+container.appendChild(div);
+});
+}
+
+/* FILTER */
+function setCategory(cat){
+currentCategory=cat;
+filter();
+}
+
+function filter(){
+const search=document.getElementById("search").value.toLowerCase();
+
+const filtered=items.filter(p=>{
+return p.name.toLowerCase().includes(search) &&
+(currentCategory==="all" || p.category===currentCategory);
+});
+
+display(filtered);
+}
+
+document.getElementById("search").addEventListener("input",filter);
+
+display(items);
+
+/* PROFILE */
+function openProfile(){
+document.getElementById("profileModal").style.display="block";
+}
+
+function closeProfile(){
+document.getElementById("profileModal").style.display="none";
+}
+
+/* WISHLIST */
+function openWishlist(){
+document.getElementById("wishModal").style.display="block";
+renderWish();
+}
+
+function closeWishlist(){
+document.getElementById("wishModal").style.display="none";
+}
+
+function renderWish(){
+const box=document.getElementById("wish-items");
+box.innerHTML="";
+
+wishlist.forEach(p=>{
+box.innerHTML+=`${p.name} - ₹${p.price}<br>`;
+});
+}
+
+/* CART */
+function openCart(){
+document.getElementById("cartModal").style.display="block";
+renderCart();
+}
+
+function closeCart(){
+document.getElementById("cartModal").style.display="none";
+}
+
+function renderCart(){
+const box=document.getElementById("cart-items");
+box.innerHTML="";
+let total=0;
+
+cartItems.forEach(p=>{
+total+=p.price;
+box.innerHTML+=`${p.name} - ₹${p.price}<br>`;
+});
+
+document.getElementById("total").innerText=total;
+}
+
+function placeOrder(){
+alert("Order Placed Successfully!");
+cartItems=[];
+document.getElementById("cart-count").innerText=0;
+closeCart();
+}
+
+/* CAROUSEL */
+let index=0;
+const slides=document.getElementById("slides");
+const total=slides.children.length;
+const dots=document.getElementById("dots");
+
+for(let i=0;i<total;i++){
+const d=document.createElement("span");
+d.onclick=()=>go(i);
+dots.appendChild(d);
+}
+
+function update(){
+slides.style.transform=`translateX(-${index*100}%)`;
+
+document.querySelectorAll(".dots span").forEach((d,i)=>{
+d.classList.toggle("active",i===index);
+});
+}
+
+function moveSlide(n){
+index=(index+n+total)%total;
+update();
+}
+
+function go(i){
+index=i;
+update();
+}
+
+setInterval(()=>{
+moveSlide(1);
+},3000);
+
+update();
+
+</script>
+
+</body>
+</html>

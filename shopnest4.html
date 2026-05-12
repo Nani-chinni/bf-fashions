@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopNest</title>
+
+<style>
+
+/* BODY */
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f5f5f5;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 20px;
+    background:white;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#ff3f6c;
+}
+
+.nav-links span{
+    margin:0 10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.search{
+    padding:10px;
+    width:250px;
+    border:1px solid gray;
+    border-radius:5px;
+}
+
+.nav-icons span{
+    margin-left:15px;
+    cursor:pointer;
+}
+
+/* CAROUSEL */
+
+.carousel{
+    width:100%;
+    height:550px;
+    overflow:hidden;
+    position:relative;
+}
+
+.slides{
+    display:flex;
+    transition:transform 0.5s ease;
+}
+
+.slide{
+    min-width:100%;
+}
+
+.slide img{
+    width:100%;
+    height:550px;
+    object-fit:cover;
+}
+
+.prev,.next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.5);
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+}
+
+.prev{
+    left:10px;
+}
+
+.next{
+    right:10px;
+}
+
+.dots{
+    position:absolute;
+    bottom:15px;
+    width:100%;
+    text-align:center;
+}
+
+.dots span{
+    width:12px;
+    height:12px;
+    display:inline-block;
+    border-radius:50%;
+    background:white;
+    margin:5px;
+    cursor:pointer;
+}
+
+.active{
+    background:red;
+}
+
+/* BANNERS */
+
+.offer-banner{
+    width:95%;
+    margin:30px auto;
+}
+
+.offer-banner img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+/* TITLES */
+
+.section-title{
+    text-align:center;
+    font-size:32px;
+    margin-top:20px;
+}
+
+/* PRODUCTS */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.price{
+    color:green;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.details{
+    color:#666;
+    margin-bottom:10px;
+}
+
+button{
+    padding:10px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.buy{
+    background:#5149ec;
+    color:white;
+}
+
+.cart{
+    background:#4b5de8;
+    color:white;
+}
+
+.wish{
+    background:#ff3f6c;
+    color:white;
+}
+
+/* MODALS */
+
+.modal{
+    display:none;
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:rgba(0,0,0,0.5);
+    z-index:2000;
+}
+
+.modal-content{
+    background:white;
+    width:300px;
+    margin:10% auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+/* FOOTER */
+
+.footer{
+    background:#111;
+    color:white;
+    padding:50px 10%;
+    margin-top:40px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+.footer-box h3{
+    margin-bottom:20px;
+    color:#f5c16c;
+    font-size:24px;
+}
+
+.footer-logo{
+    color:#ff9f43;
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.footer-box p{
+    line-height:1.8;
+    color:#ddd;
+}
+
+.footer-box ul{
+    list-style:none;
+    padding:0;
+}
+
+.footer-box ul li{
+    margin-bottom:12px;
+    color:#ddd;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.footer-box ul li:hover{
+    color:#ff9f43;
+    padding-left:5px;
+}
+
+.social-icons{
+    margin-top:20px;
+}
+
+.social-icons span{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:45px;
+    height:45px;
+    border:2px solid #777;
+    border-radius:50%;
+    margin-right:10px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:20px;
+}
+
+.social-icons span:hover{
+    background:#ff9f43;
+    border-color:#ff9f43;
+}
+
+hr{
+    margin:40px 0 20px;
+    border:0.5px solid #555;
+}
+
+.copyright{
+    text-align:center;
+    color:#ccc;
+    font-size:18px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.footer-container{
+    grid-template-columns:1fr 1fr;
+}
+
+.products{
+    grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+.footer-container{
+    grid-template-columns:1fr;
+}
+
+.products{
+    grid-template-columns:1fr;
+}
+
+.navbar{
+    flex-direction:column;
+    gap:10px;
+}
+
+.search{
+    width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">ShopNest</div>
+
+    <div class="nav-links">
+        <span onclick="setCategory('all')">All</span>
+        <span onclick="setCategory('men')">Men</span>
+        <span onclick="setCategory('women')">Women</span>
+        <span onclick="setCategory('kids')">Kids</span>
+        <span onclick="setCategory('footwear')">Footwear</span>
+        <span onclick="setCategory('beauty')">Beauty</span>
+        <span onclick="setCategory('accessories')">Accessories</span>
+    </div>
+
+    <input type="text" id="search" class="search" placeholder="Search products">
+
+    <div class="nav-icons">
+        <span onclick="openProfile()">👤 Profile</span>
+        <span onclick="openWishlist()">❤️ (<span id="wish-count">0</span>)</span>
+        <span onclick="openCart()">🛒 (<span id="cart-count">0</span>)</span>
+    </div>
+
+</div>
+
+<!-- CAROUSEL -->
+
+<div class="carousel">
+
+    <div class="slides" id="slides">
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8">
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b">
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b">
+        </div>
+
+    </div>
+
+    <button class="prev" onclick="moveSlide(-1)">❮</button>
+    <button class="next" onclick="moveSlide(1)">❯</button>
+
+    <div class="dots" id="dots"></div>
+
+</div>
+
+<!-- CLOTHING -->
+
+<div class="offer-banner">
+    <img src="https://images.unsplash.com/photo-1445205170230-053b83016050">
+</div>
+
+<h2 class="section-title">Clothing Collection</h2>
+
+<div class="products" id="products"></div>
+
+<!-- FOOTWEAR -->
+
+<div class="offer-banner">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+</div>
+
+<h2 class="section-title">Footwear Collection</h2>
+
+<div class="products" id="footwear-products"></div>
+
+<!-- BEAUTY -->
+
+<div class="offer-banner">
+    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9">
+</div>
+
+<h2 class="section-title">Beauty Collection</h2>
+
+<div class="products" id="beauty-products"></div>
+
+<!-- ACCESSORIES -->
+
+<div class="offer-banner">
+    <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49">
+</div>
+
+<h2 class="section-title">Accessories Collection</h2>
+
+<div class="products" id="accessories-products"></div>
+
+<!-- PROFILE MODAL -->
+
+<div id="profileModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Profile</h2>
+
+        <p>Name: Chinni</p>
+
+        <p>Email: chinni@shopnest.com</p>
+
+        <button onclick="closeProfile()">Close</button>
+
+    </div>
+
+</div>
+
+<!-- WISHLIST MODAL -->
+
+<div id="wishModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Wishlist</h2>
+
+        <div id="wish-items"></div>
+
+        <button onclick="closeWishlist()">Close</button>
+
+    </div>
+
+</div>
+
+<!-- CART MODAL -->
+
+<div id="cartModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Cart</h2>
+
+        <div id="cart-items"></div>
+
+        <h3>Total ₹<span id="total">0</span></h3>
+
+        <button onclick="placeOrder()">Place Order</button>
+
+        <button onclick="closeCart()">Close</button>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+
+            <h2 class="footer-logo">ShopNest</h2>
+
+            <p>
+                Trendy collections for Men & Women.
+                Shop the latest fashion and express your style.
+            </p>
+
+            <div class="social-icons">
+
+                <span>📘</span>
+                <span>📸</span>
+                <span>🐦</span>
+                <span>📌</span>
+
+            </div>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+                <li>Home</li>
+                <li>Men</li>
+                <li>Women</li>
+                <li>Beauty</li>
+                <li>Accessories</li>
+                <li>Offers</li>
+            </ul>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Customer Service</h3>
+
+            <ul>
+                <li>Contact Us</li>
+                <li>FAQs</li>
+                <li>Shipping Policy</li>
+                <li>Return Policy</li>
+                <li>Privacy Policy</li>
+                <li>Terms & Conditions</li>
+            </ul>
+
+        </div>
+
+        <div class="footer-box">
+
+            <h3>Contact Us</h3>
+
+            <p>📍 Hyderabad, India</p>
+            <p>📞 +91 9876543210</p>
+            <p>✉ support@shopnest.com</p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        © 2026 ShopNest. All Rights Reserved.
+    </p>
+
+</footer>
+
+<script>
+
+/* PRODUCTS */
+
+const clothingItems = [
+
+{
+name:"Men T-Shirt",
+price:899,
+category:"men",
+image:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f",
+details:"Comfortable cotton t-shirt"
+},
+
+{
+name:"Women Dress",
+price:799,
+category:"women",
+image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c",
+details:"Stylish women dress"
+},
+
+{
+name:"Kids Wear",
+price:399,
+category:"kids",
+image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea",
+details:"Cute kids wear"
+}
+
+];
+
+const footwearItems = [
+
+{
+name:"Running Shoes",
+price:1999,
+category:"footwear",
+image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+details:"Lightweight running shoes"
+},
+
+{
+name:"Sneakers",
+price:1499,
+category:"footwear",
+image:"https://images.unsplash.com/photo-1549298916-b41d501d3772",
+details:"Trendy casual sneakers"
+}
+
+];
+
+const beautyItems = [
+
+{
+name:"Lipstick",
+price:499,
+category:"beauty",
+image:"https://images.unsplash.com/photo-1586495777744-4413f21062fa",
+details:"Matte finish lipstick"
+},
+
+{
+name:"Perfume",
+price:1499,
+category:"beauty",
+image:"https://images.unsplash.com/photo-1541643600914-78b084683601",
+details:"Luxury fragrance perfume"
+},
+
+{
+name:"Face Cream",
+price:799,
+category:"beauty",
+image:"https://images.unsplash.com/photo-1556228578-8c89e6adf883",
+details:"Hydrating skin cream"
+}
+
+];
+
+const accessoriesItems = [
+
+{
+name:"Watch",
+price:2499,
+category:"accessories",
+image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d",
+details:"Premium stylish wrist watch"
+},
+
+{
+name:"Handbag",
+price:1899,
+category:"accessories",
+image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3",
+details:"Elegant women handbag"
+},
+
+{
+name:"Sunglasses",
+price:999,
+category:"accessories",
+image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083",
+details:"UV protected sunglasses"
+},
+
+{
+name:"Bluetooth Headphones",
+price:2999,
+category:"accessories",
+image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
+details:"Wireless noise cancelling headphones"
+},
+
+{
+name:"Backpack",
+price:1599,
+category:"accessories",
+image:"https://images.unsplash.com/photo-1542291026-1534c69e7c72",
+details:"Waterproof travel backpack"
+},
+
+{
+name:"Smart Watch",
+price:3999,
+category:"accessories",
+image:"https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d",
+details:"Fitness tracking smart watch"
+}
+
+];
+
+let cartItems = [];
+let wishlist = [];
+let currentCategory = "all";
+
+/* DISPLAY PRODUCTS */
+
+function displayProducts(data,id){
+
+    const container=document.getElementById(id);
+
+    container.innerHTML="";
+
+    data.forEach(p=>{
+
+        const div=document.createElement("div");
+
+        div.className="card";
+
+        div.innerHTML=`
+        <img src="${p.image}">
+        <h3>${p.name}</h3>
+        <p class="price">₹${p.price}</p>
+        <p class="details">${p.details}</p>
+
+        <button class="buy">Buy</button>
+        <button class="cart">Add Cart</button>
+        <button class="wish">Wishlist</button>
+        `;
+
+        div.querySelector(".cart").onclick=()=>{
+
+            cartItems.push(p);
+
+            document.getElementById("cart-count").innerText=cartItems.length;
+
+        };
+
+        div.querySelector(".wish").onclick=()=>{
+
+            wishlist.push(p);
+
+            document.getElementById("wish-count").innerText=wishlist.length;
+
+        };
+
+        div.querySelector(".buy").onclick=()=>{
+
+            alert("Buying " + p.name);
+
+        };
+
+        container.appendChild(div);
+
+    });
+
+}
+
+/* FILTER */
+
+function setCategory(cat){
+
+    currentCategory=cat;
+
+    filterProducts();
+
+}
+
+function filterProducts(){
+
+    const search=document.getElementById("search").value.toLowerCase();
+
+    displayProducts(
+        clothingItems.filter(item =>
+            (currentCategory==="all" || item.category===currentCategory) &&
+            item.name.toLowerCase().includes(search)
+        ),
+        "products"
+    );
+
+    displayProducts(
+        footwearItems.filter(item =>
+            (currentCategory==="all" || item.category===currentCategory) &&
+            item.name.toLowerCase().includes(search)
+        ),
+        "footwear-products"
+    );
+
+    displayProducts(
+        beautyItems.filter(item =>
+            (currentCategory==="all" || item.category===currentCategory) &&
+            item.name.toLowerCase().includes(search)
+        ),
+        "beauty-products"
+    );
+
+    displayProducts(
+        accessoriesItems.filter(item =>
+            (currentCategory==="all" || item.category===currentCategory) &&
+            item.name.toLowerCase().includes(search)
+        ),
+        "accessories-products"
+    );
+
+}
+
+document.getElementById("search").addEventListener("input",filterProducts);
+
+/* INITIAL DISPLAY */
+
+displayProducts(clothingItems,"products");
+displayProducts(footwearItems,"footwear-products");
+displayProducts(beautyItems,"beauty-products");
+displayProducts(accessoriesItems,"accessories-products");
+
+/* PROFILE */
+
+function openProfile(){
+
+    document.getElementById("profileModal").style.display="block";
+
+}
+
+function closeProfile(){
+
+    document.getElementById("profileModal").style.display="none";
+
+}
+
+/* WISHLIST */
+
+function openWishlist(){
+
+    document.getElementById("wishModal").style.display="block";
+
+    let box=document.getElementById("wish-items");
+
+    box.innerHTML="";
+
+    wishlist.forEach(item=>{
+
+        box.innerHTML += item.name + " - ₹" + item.price + "<br>";
+
+    });
+
+}
+
+function closeWishlist(){
+
+    document.getElementById("wishModal").style.display="none";
+
+}
+
+/* CART */
+
+function openCart(){
+
+    document.getElementById("cartModal").style.display="block";
+
+    let box=document.getElementById("cart-items");
+
+    box.innerHTML="";
+
+    let total=0;
+
+    cartItems.forEach(item=>{
+
+        total += item.price;
+
+        box.innerHTML += item.name + " - ₹" + item.price + "<br>";
+
+    });
+
+    document.getElementById("total").innerText=total;
+
+}
+
+function closeCart(){
+
+    document.getElementById("cartModal").style.display="none";
+
+}
+
+function placeOrder(){
+
+    alert("Order placed successfully!");
+
+}
+
+/* CAROUSEL */
+
+let index=0;
+
+const slides=document.getElementById("slides");
+
+const totalSlides=document.querySelectorAll(".slide").length;
+
+const dotsContainer=document.getElementById("dots");
+
+for(let i=0;i<totalSlides;i++){
+
+    let dot=document.createElement("span");
+
+    dot.onclick=()=>goToSlide(i);
+
+    dotsContainer.appendChild(dot);
+
+}
+
+function updateSlide(){
+
+    slides.style.transform=`translateX(-${index*100}%)`;
+
+    document.querySelectorAll(".dots span").forEach((dot,i)=>{
+
+        dot.classList.toggle("active",i===index);
+
+    });
+
+}
+
+function moveSlide(step){
+
+    index=(index+step+totalSlides)%totalSlides;
+
+    updateSlide();
+
+}
+
+function goToSlide(i){
+
+    index=i;
+
+    updateSlide();
+
+}
+
+setInterval(()=>{
+
+    moveSlide(1);
+
+},3000);
+
+updateSlide();
+
+</script>
+
+</body>
+</html>

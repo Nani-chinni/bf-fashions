@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhagi Fashions (BF)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="logo" href="index.html">BF</a>
+      <div class="nav-center">
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input id="searchInput" type="search" placeholder="Search product, brand or category">
+          <div id="searchResults" class="search-results"></div>
+        </div>
+        <div class="category-nav">
+          <a href="clothing.html">Clothing</a>
+          <a href="living.html">Living</a>
+          <a href="electronics.html">Electronics</a>
+          <a href="beauty.html">Beauty</a>
+          <a href="footwear.html">Footwear</a>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon" type="button" aria-label="Profile"><i class="fa-regular fa-user"></i></button>
+        <button class="nav-icon" type="button" aria-label="Wishlist"><i class="fa-regular fa-heart"></i><em id="wishlistCount">0</em></button>
+        <button class="nav-icon" type="button" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><em id="cartCount">0</em></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-slider" aria-label="Bhagi Fashions offers">
+      <div class="hero-slide active">
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1800&q=88" alt="Fashion sale banner">
+        <div class="hero-copy">
+          <p>Bhagi Fashions</p>
+          <h1>Fresh fashion festival</h1>
+          <strong>50% OFF on new season styles</strong>
+          <a class="shop-now" href="clothing.html">Shop Now</a>
+        </div>
+      </div>
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&q=88" alt="Premium clothing collection">
+        <div class="hero-copy">
+          <p>BF Premium Edit</p>
+          <h1>Style that moves with you</h1>
+          <strong>Flat 40% OFF on curated looks</strong>
+          <a class="shop-now" href="footwear.html">Shop Now</a>
+        </div>
+      </div>
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=88" alt="Women's fashion promotion">
+        <div class="hero-copy">
+          <p>Weekend Offer</p>
+          <h1>Beauty, living and more</h1>
+          <strong>Buy more, save more at BF</strong>
+          <a class="shop-now" href="beauty.html">Shop Now</a>
+        </div>
+      </div>
+      <div class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1800&q=88" alt="Luxury shopping promotion">
+        <div class="hero-copy">
+          <p>BF Luxe Sale</p>
+          <h1>Premium picks, fresh prices</h1>
+          <strong>Extra 30% OFF on selected styles</strong>
+          <a class="shop-now" href="clothing.html">Shop Now</a>
+        </div>
+      </div>
+      <button id="prevSlide" class="slider-arrow prev" type="button" aria-label="Previous banner"><i class="fa-solid fa-chevron-left"></i></button>
+      <button id="nextSlide" class="slider-arrow next" type="button" aria-label="Next banner"><i class="fa-solid fa-chevron-right"></i></button>
+    </section>
+
+    <section class="home-hero">
+      <p>Shop by category</p>
+      <h1>Explore BF departments</h1>
+    </section>
+
+    <section class="category-cards" aria-label="Shopping categories">
+      <a class="category-card" href="clothing.html">
+        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=85" alt="Clothing">
+        <span>Clothing</span>
+      </a>
+      <a class="category-card" href="living.html">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85" alt="Living">
+        <span>Living</span>
+      </a>
+      <a class="category-card" href="electronics.html">
+        <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=1000&q=85" alt="Electronics">
+        <span>Electronics</span>
+      </a>
+      <a class="category-card" href="beauty.html">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1000&q=85" alt="Beauty">
+        <span>Beauty</span>
+      </a>
+      <a class="category-card" href="footwear.html">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85" alt="Footwear">
+        <span>Footwear</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <section><h3>About</h3><p>Bhagi Fashions (BF) is a frontend-only shopping experience for fashion, living, electronics, beauty and footwear.</p></section>
+    <section><h3>FAQ</h3><p>Browse categories, search products, add favourites, and manage cart items without redirects.</p></section>
+    <section><h3>Contact</h3><p><i class="fa-regular fa-envelope"></i> support@bhagifashions.com<br><i class="fa-solid fa-phone"></i> +91 98765 43210</p></section>
+    <section><h3>Returns</h3><p>Easy returns on eligible items within 7 days.</p></section>
+    <section><h3>Shipping</h3><p>Fast shipping across India.</p></section>
+    <section><h3>Location</h3><p><i class="fa-solid fa-location-dot"></i> Bhagi Fashions<br>Sarojinidevi<br>Andhra Pradesh<br>India</p></section>
+    <section><h3>Social</h3><div class="social-icons"><span><i class="fa-brands fa-instagram"></i></span><span><i class="fa-brands fa-facebook-f"></i></span><span><i class="fa-brands fa-x-twitter"></i></span><span><i class="fa-brands fa-youtube"></i></span></div></section>
+    <section><h3>Newsletter</h3><form class="newsletter"><input type="email" placeholder="Email address"><button type="button">Subscribe</button></form></section>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

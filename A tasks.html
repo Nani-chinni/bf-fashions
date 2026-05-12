@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+</head>
+<body>
+    <h2>merg</h2>
+    <p id="demo"></p>
+    <script>
+    const a = [1,2,3,4,5];
+    const b = [12,13,14,15,16];
+    const NUM = a.concat(b);
+    document.getElementById("demo").innerHTML = NUM;
+    </script>
+
+
+<h2>insert element in specific position</h2>
+<p id="insert"></p>
+
+<script>
+
+const numbers = [1,2,3,4];
+
+numbers.splice(1, 0, "99");
+
+document.getElementById("insert").innerHTML = numbers;
+</script>
+
+<h2>Delete element from specific position</h2>
+<p id="delete"></p>
+<script>
+const arr = [10, 20, 30, 40];
+arr.splice(1, 1);
+
+document.getElementById("delete").innerText = arr;
+</script>
+
+<p id="filter"></p>
+<script>
+const number=[1, 2, 2, 3, 4, 4];
+const rest = number.filter((value, index ) => { 
+  return number .indexOf(value) === index;
+});
+document.getElementById("filter").innerText = rest;
+</script>
+
+
+<h2>move zeros</h2>
+<p id="zeros"></p>
+    <script>
+    const v=[0, 1, 0, 3, 12]
+    const resul = [
+  v.filter(num => num !== 0),
+  v.filter(num => num === 0)
+];
+document.getElementById("zeros").innerText = resul;
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+

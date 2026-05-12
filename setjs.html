@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>setTimeout Example</title>
+</head>
+<body>
+
+<h2 id="message">Waiting...</h2>
+
+
+<script>
+  setTimeout(function() {
+    document.getElementById("message").innerText = "Hello after 3 seconds!";
+  }, 3000);  
+</script>
+
+<button onclick="startTimer()">Click me</button>
+<p id="demo"></p>
+
+<script>
+  function startTimer() {
+    setTimeout(() => {
+      document.getElementById("demo").innerText = "Button clicked 5 seconds ago!";
+    }, 5000);
+  }
+</script>
+
+
+<p id="output"></p>
+
+<script>
+  function updateText() {
+    let text = "";
+
+    text += "Step 1<br>";
+    text += "Step 2<br>";
+    text += "Step 3<br>";
+
+    document.getElementById("output").innerHTML = text;
+  }
+
+  updateText();
+</script>
+
+<div id="asyn"></div>
+
+<script>
+  document.getElementById("asyn").innerHTML = "Loading...........";
+
+  setTimeout(() => {
+    document.getElementById("asyn").innerHTML = "<h3>Hello World!</h3>";
+  }, 1000);
+</script>
+
+<div id="prom"></div>
+
+<script>
+  new Promise(function(resolve) {
+    setTimeout(function() {
+      resolve("Hyyy");
+    }, 4000);
+  }).then(function(result) {
+    document.getElementById("prom").innerHTML = result;
+  });
+</script>
+
+</body>
+</html>

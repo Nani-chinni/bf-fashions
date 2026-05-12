@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .main{
+            border: 2px solid black;
+            width: 100%;
+            height: 2500px;
+        }
+        .navbar{
+            display:flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-bottom: 2px solid rgb(202, 23, 23);
+        }
+        .header{
+            background-image: url(zayed-ahmed-zadu-AcfG37WxGnA-unsplash.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            border: 2px solid green;
+            height: 600px;
+            width: 100%;
+        }
+        .header p{
+            color: rgb(162, 62, 127);
+            text-align: center;
+            font-size:45px;
+            animation:glow 1.5s infinite alternate;
+        }
+        .menu{
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            align-items: center;
+            font-size:35px;
+        }
+        .about{
+            display:flex;
+            gap: 250px;
+        }
+        .About p{
+            text-decoration: solid;
+            font-size:65px;
+            
+        }
+        .h2{
+            font: bold;
+            font-size:55px;
+            color: darkblue;
+        }
+        .logo{
+            width:120px ;
+            height: 120px;
+            border-radius:50%;
+            display: block;
+            object-fit: cover;
+        }
+        .img2{
+            height: 350px; 
+            width:350px;
+        }
+        .About1{
+            font-size:35px; 
+            font:bold;   
+        }
+        .nav-box{
+            display: inline;
+            padding: 10px 25px;
+            margin: 5px;
+            border: 2px solid black;
+            border-radius: 8px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+        .product {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .price {
+            color:mediumvioletred;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .description {
+            font-size: 14px;
+            color: #555;
+            margin: 10px 0;
+        }
+         .buttons button {
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+         }
+         .add-cart {
+            background:blue;
+            color: white;
+        }
+
+        .buy-now {
+            background: #28a745;
+            color: white;
+        }
+        .text{
+            font-size:30px;
+            color: rgb(162, 62, 127);
+            text-shadow: 0 0 5px rgb(162, 62, 127),0 0 10px rgb(162, 62, 127),0 0 20px ;
+            animation: glow 1.5s infinite alternate;
+        }
+        .card{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+    <div class="navbar">
+        <div>
+            <img src="download.jpg" class="logo">
+            <h5> Kalyan Jewellers</h5>
+        </div>
+        <div class="menu">
+            <a href="Home.html " class="nav-box active">Home</a>
+            <a href="About.html" class="nav-box active">About</a>
+            <a href="Contactus.html" class="nav-box active">Contactus</a>  
+        </div>
+    </div>
+    <div class="header">
+        <div class="text">
+            <p>
+                Welcome to our jewelry store. we provider beautiful and elegant jewelry collection with hiegh quality and modern design
+            </p> <br>
+            <p> our mission is to deliver the best products to our customers
+                   with trust and satisfaction.
+            </p>
+        </div>
+    </div>
+    <br>
+    <div>
+    <center>
+        <h2 class="about1"> About</h2>
+    </center>
+    <div class="about">
+     <img src="images (1).jpg" class="img2">
+    <p>Kalyan Jewellers, established in 1993 in Thrissur, Kerala, is one of India’s largest organized jewellery retailers with<br> a significant presence in the GCC and the USA. <br>It operates over 300+ stores focusing on transparent pricing and diverse designs, <br>with popular brands like Mudhra and Candere. 
+Kalyan Jewellers.<br>Jewellery is a universal form of personal adornment that has evolved from simple prehistoric ornaments made of shells,<br> bones, and stones to intricate wearable art crafted from precious metals and gemstones.<br> It serves diverse purposes across cultures, including as a marker of social status, <br>a symbol of religious or ethnic affiliation, and a means of personal expression or investment
+ </p> 
+ </div>
+ </div>
+ <br>
+ <center>
+ <h1> products</h1>
+ </center>
+<div class="container">
+    
+    <div class="product">
+        <img src=".vscode/shopping (2).webp" alt="Shimmering Chandelier Design Diamond and Rose Gold Earrings">
+        <h3>Gold Necklace</h3>
+        <p class="price">₹45,000</p>
+        <p class="description">These danglers in a chandelier design are breathtaking in 18Kt rose gold and diamonds, uniquely gorgeous and transcending looks.</p>
+        <div class="buttons">
+            <button class="add-cart" onclick="addToCart('Diamond and Rose Gold Earrings')">Add to Cart</button>
+            <button class="buy-now" onclick="buyNow('Diamond and Rose Gold Earrings')">Buy Now</button>
+            </div>
+     </div>
+        
+        <div class="product">
+        <img src="org24k17_mnnbc9l2jjv9mzxp.jpg" alt="Diamond Ring">
+        <h3>Diamond Ring</h3>
+        <p class="price">₹80,000</p>
+        <p class="description">Beautiful diamond ring with premium quality finish.</p>
+        <div class="buttons">
+            <button class="add-cart" onclick="addToCart('Diamond Ring')">Add to Cart</button>
+            <button class="buy-now" onclick="buyNow('Diamond Ring')">Buy Now</button>
+        </div>
+     </div>
+     
+     <div class="product">
+        <img src="download (2).jpg" alt="Gold Earrings">
+        <h3>Gold Earrings</h3>
+        <p class="price">₹60,000</p>
+        <p class="description">Traditional gold earrings with intricate design.</p>
+        <div class="buttons">
+            <button class="add-cart" onclick="addToCart('Earrings')">Add to Cart</button>
+            <button class="buy-now" onclick="buyNow('Earrings')">Buy Now</button>
+        </div>
+        </div>
+        
+        <div class="product">
+        <img src="shopping.webp" alt="diamond chainset">
+        <h3>diamond chainset</h3>
+        <p class="price">₹43,000</p>
+        <p class="description">Elegant diamond chainset with intricate design.</p>
+        <div class="buttons">
+            <button class="add-cart" onclick="addToCart('Earrings')">Add to Cart</button>
+            <button class="buy-now" onclick="buyNow('Earrings')">Buy Now</button>
+        </div>
+     </div>
+     
+     </div>
+
+     <div class="card">
+     
+         <div class="product">
+        <img src="download.webp" alt=" diamond bracelet ">
+        <h3>diamond bracelet </h3>
+        <p class="price">₹50,000</p>
+        <p class="description">Elegant diamond bracelet  with intricate design.</p>
+        <div class="buttons">
+            <button class="add-cart" onclick="addToCart('bracelet ')">Add to Cart</button>
+            <button class="buy-now" onclick="buyNow('bracelet ')">Buy Now</button>
+        </div>
+     </div>
+
+     <div class="product">
+        <img src="download (1).webp" alt="Silver Double Swan Anklet">
+        <h3>Silver Double Swan Anklet</h3>
+        <p class="price">₹80,000</p>
+        <p class="description">Elegant Silver Double Swan Anklet with intricate design.</p>
+        <div class="buttons">
+            <button class="add-cart" onclick="addToCart('Anklet')">Add to Cart</button>
+            <button class="buy-now" onclick="buyNow('Anklet')">Buy Now</button>
+        </div>
+     </div>
+
+     <div class="product">
+        <img src="download (4).jpg" alt="Gold Bangels ">
+        <h3>Gold Bangels </h3>
+        <p class="price">₹85,000</p>
+        <p class="description">Elegant Gold Bangels  with intricate design.</p>
+        <div class="buttons">
+            <button class="add-cart" onclick="addToCart('Bangels')">Add to Cart</button>
+            <button class="buy-now" onclick="buyNow('Bangels')">Buy Now</button>
+        </div>
+     </div>
+
+     <div class="product">
+        <img src="download (5).jpg" alt="CZ Bridal Jewellery Set in Diamond Finishing ">
+        <h3>CZ Bridal Jewellery Set in Diamond Finishing </h3>
+        <p class="price">₹99,000</p>
+        <p class="description">Elegant CZ Bridal Jewellery Set in Diamond Finishing  with intricate design.</p>
+        <div class="buttons">
+            <button class="add-cart" onclick="addToCart('CZ Bridal Jewellery')">Add to Cart</button>
+            <button class="buy-now" onclick="buyNow('CZ Bridal Jewellery')">Buy Now</button>
+        </div>
+     </div>
+ </div>
+ <script>
+    function addToCart(product) {
+        alert(product + " added to cart!");
+    }
+
+    function buyNow(product) {
+        alert("Proceeding to buy " + product);
+    }
+</script>
+</body>
+</html>

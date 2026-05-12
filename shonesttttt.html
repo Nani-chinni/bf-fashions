@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopNest</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    z-index:1000;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#ff3f6c;
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+}
+
+.nav-links span{
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.nav-links span:hover{
+    color:#ff3f6c;
+}
+
+.search{
+    padding:10px;
+    width:250px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.main{
+    margin-top:90px;
+}
+
+/* CAROUSEL */
+
+.carousel{
+    width:100%;
+    height:500px;
+    overflow:hidden;
+    position:relative;
+}
+
+.slides{
+    display:flex;
+    transition:0.5s;
+}
+
+.slide{
+    min-width:100%;
+}
+
+.slide img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+}
+
+.prev,.next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.5);
+    color:white;
+    border:none;
+    padding:15px;
+    cursor:pointer;
+    font-size:20px;
+}
+
+.prev{
+    left:10px;
+}
+
+.next{
+    right:10px;
+}
+
+/* BANNERS */
+
+.offer-banner{
+    width:95%;
+    margin:30px auto;
+}
+
+.offer-banner img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+/* TITLES */
+
+.section-title{
+    text-align:center;
+    margin:20px 0;
+    font-size:32px;
+}
+
+/* PRODUCTS */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:12px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.card h3{
+    margin:10px 0;
+}
+
+.price{
+    color:green;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.details{
+    color:#666;
+    font-size:14px;
+    margin:10px 0;
+}
+
+button{
+    padding:8px 12px;
+    border:none;
+    border-radius:5px;
+    margin:5px;
+    cursor:pointer;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.buy{
+    background:#5149ec;
+    color:white;
+}
+
+.cart{
+    background:#111;
+    color:white;
+}
+
+.wish{
+    background:#ff3f6c;
+    color:white;
+}
+
+/* FOOTER */
+
+.footer{
+    background:#111;
+    color:white;
+    padding:50px 10%;
+    margin-top:40px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+}
+
+.footer-box h3{
+    color:#ff9f43;
+    margin-bottom:15px;
+}
+
+.footer-logo{
+    font-size:36px;
+    color:#ff3f6c;
+}
+
+.footer-box p,
+.footer-box li{
+    color:#ddd;
+    margin-bottom:10px;
+    list-style:none;
+}
+
+.copyright{
+    text-align:center;
+    margin-top:30px;
+    color:#aaa;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.products{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.footer-container{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:600px){
+
+.products{
+    grid-template-columns:1fr;
+}
+
+.footer-container{
+    grid-template-columns:1fr;
+}
+
+.navbar{
+    flex-direction:column;
+    gap:10px;
+}
+
+.search{
+    width:100%;
+}
+
+.carousel{
+    height:300px;
+}
+
+.slide img{
+    height:300px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">ShopNest</div>
+
+    <div class="nav-links">
+        <span onclick="filterProducts('all')">All</span>
+        <span onclick="filterProducts('men')">Men</span>
+        <span onclick="filterProducts('women')">Women</span>
+        <span onclick="filterProducts('kids')">Kids</span>
+        <span onclick="filterProducts('footwear')">Footwear</span>
+        <span onclick="filterProducts('beauty')">Beauty</span>
+        <span onclick="filterProducts('accessories')">Accessories</span>
+    </div>
+
+    <input type="text" class="search" id="search" placeholder="Search Products">
+
+</div>
+
+<div class="main">
+
+<!-- CAROUSEL -->
+
+<div class="carousel">
+
+    <div class="slides" id="slides">
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8">
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b">
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b">
+        </div>
+
+    </div>
+
+    <button class="prev" onclick="moveSlide(-1)">❮</button>
+    <button class="next" onclick="moveSlide(1)">❯</button>
+
+</div>
+
+<!-- PRODUCTS -->
+
+<div class="products">
+
+    <!-- MEN -->
+
+    <div class="card" data-category="men">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+        <h3>Men T-Shirt</h3>
+        <p class="price">₹899</p>
+        <p class="details">Comfort cotton t-shirt</p>
+        <button class="buy">Buy</button>
+        <button class="cart">Cart</button>
+        <button class="wish">Wishlist</button>
+    </div>
+
+    <!-- WOMEN -->
+
+    <div class="card" data-category="women">
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c">
+        <h3>Women Dress</h3>
+        <p class="price">₹1299</p>
+        <p class="details">Stylish women dress</p>
+        <button class="buy">Buy</button>
+        <button class="cart">Cart</button>
+        <button class="wish">Wishlist</button>
+    </div>
+
+    <!-- KIDS -->
+
+    <div class="card" data-category="kids">
+        <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea">
+        <h3>Kids Wear</h3>
+        <p class="price">₹699</p>
+        <p class="details">Cute kids fashion</p>
+        <button class="buy">Buy</button>
+        <button class="cart">Cart</button>
+        <button class="wish">Wishlist</button>
+    </div>
+
+    <!-- FOOTWEAR -->
+
+    <div class="card" data-category="footwear">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+        <h3>Running Shoes</h3>
+        <p class="price">₹1999</p>
+        <p class="details">Lightweight running shoes</p>
+        <button class="buy">Buy</button>
+        <button class="cart">Cart</button>
+        <button class="wish">Wishlist</button>
+    </div>
+
+    <!-- BEAUTY -->
+
+    <div class="card" data-category="beauty">
+        <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa">
+        <h3>Lipstick</h3>
+        <p class="price">₹499</p>
+        <p class="details">Matte lipstick</p>
+        <button class="buy">Buy</button>
+        <button class="cart">Cart</button>
+        <button class="wish">Wishlist</button>
+    </div>
+
+    <!-- ACCESSORIES -->
+
+    <div class="card" data-category="accessories">
+        <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d">
+        <h3>Watch</h3>
+        <p class="price">₹2499</p>
+        <p class="details">Premium wrist watch</p>
+        <button class="buy">Buy</button>
+        <button class="cart">Cart</button>
+        <button class="wish">Wishlist</button>
+    </div>
+
+    <!-- EXTRA PRODUCTS -->
+
+    <div class="card" data-category="men">
+        <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518">
+        <h3>Hoodie</h3>
+        <p class="price">₹1499</p>
+        <p class="details">Warm winter hoodie</p>
+        <button class="buy">Buy</button>
+        <button class="cart">Cart</button>
+        <button class="wish">Wishlist</button>
+    </div>
+
+    <div class="card" data-category="footwear">
+        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772">
+        <h3>Sneakers</h3>
+        <p class="price">₹1599</p>
+        <p class="details">Trendy sneakers</p>
+        <button class="buy">Buy</button>
+        <button class="cart">Cart</button>
+        <button class="wish">Wishlist</button>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<div class="footer-container">
+
+<div class="footer-box">
+<h2 class="footer-logo">ShopNest</h2>
+<p>Trendy collections for Men & Women.</p>
+</div>
+
+<div class="footer-box">
+<h3>Quick Links</h3>
+<li>Home</li>
+<li>Products</li>
+<li>Offers</li>
+<li>Contact</li>
+</div>
+
+<div class="footer-box">
+<h3>Customer Service</h3>
+<li>FAQs</li>
+<li>Shipping</li>
+<li>Returns</li>
+<li>Support</li>
+</div>
+
+<div class="footer-box">
+<h3>Contact</h3>
+<p>📍 Hyderabad</p>
+<p>📞 +91 9876543210</p>
+<p>✉ support@shopnest.com</p>
+</div>
+
+</div>
+
+<p class="copyright">
+© 2026 ShopNest. All Rights Reserved.
+</p>
+
+</footer>
+
+</div>
+
+<script>
+
+/* FILTER */
+
+function filterProducts(category){
+
+    let cards=document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+
+        if(category==="all"){
+
+            card.style.display="block";
+
+        }else{
+
+            if(card.dataset.category===category){
+
+                card.style.display="block";
+
+            }else{
+
+                card.style.display="none";
+
+            }
+
+        }
+
+    });
+
+}
+
+/* SEARCH */
+
+document.getElementById("search").addEventListener("keyup",function(){
+
+    let value=this.value.toLowerCase();
+
+    let cards=document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+
+        let name=card.querySelector("h3").innerText.toLowerCase();
+
+        if(name.includes(value)){
+
+            card.style.display="block";
+
+        }else{
+
+            card.style.display="none";
+
+        }
+
+    });
+
+});
+
+/* CAROUSEL */
+
+let index=0;
+
+const slides=document.getElementById("slides");
+
+const totalSlides=document.querySelectorAll(".slide").length;
+
+function moveSlide(step){
+
+    index=(index+step+totalSlides)%totalSlides;
+
+    slides.style.transform=`translateX(-${index*100}%)`;
+
+}
+
+setInterval(()=>{
+
+    moveSlide(1);
+
+},3000);
+
+/* FILTER */
+
+function setCategory(cat){
+
+    currentCategory=cat;
+
+    filterProducts();
+
+}
+
+function filterProducts(){
+
+    const search=document.getElementById("search").value.toLowerCase();
+
+    displayProducts(
+        clothingItems.filter(item =>
+            (currentCategory==="all" || item.category===currentCategory) &&
+            item.name.toLowerCase().includes(search)
+        ),
+        "products"
+    );
+
+    displayProducts(
+        footwearItems.filter(item =>
+            (currentCategory==="all" || item.category===currentCategory) &&
+            item.name.toLowerCase().includes(search)
+        ),
+        "footwear-products"
+    );
+
+    displayProducts(
+        beautyItems.filter(item =>
+            (currentCategory==="all" || item.category===currentCategory) &&
+            item.name.toLowerCase().includes(search)
+        ),
+        "beauty-products"
+    );
+
+    displayProducts(
+        accessoriesItems.filter(item =>
+            (currentCategory==="all" || item.category===currentCategory) &&
+            item.name.toLowerCase().includes(search)
+        ),
+        "accessories-products"
+    );
+
+}
+
+document.getElementById("search").addEventListener("input",filterProducts);
+
+</script>
+
+</body>
+</html>

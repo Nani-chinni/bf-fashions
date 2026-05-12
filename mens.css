@@ -1,0 +1,517 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:#111827;
+    color:white;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 50px;
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-icon{
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    background:gold;
+
+    color:black;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo-text h1{
+    font-size:28px;
+}
+
+.logo-text p{
+    font-size:12px;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+}
+
+.menu a:hover{
+    color:gold;
+}
+
+/* HERO */
+
+.hero{
+    height:550px;
+    position:relative;
+}
+
+.hero img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.hero-content{
+    position:absolute;
+
+    top:50%;
+    left:8%;
+
+    transform:translateY(-50%);
+
+    color:white;
+}
+
+.hero-content h1{
+    font-size:65px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:24px;
+    margin-bottom:20px;
+}
+
+.hero-content button{
+    padding:15px 35px;
+
+    border:none;
+
+    background:gold;
+
+    border-radius:30px;
+
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+/* PRODUCTS */
+
+.products{
+    padding:60px;
+}
+
+.products h2{
+    font-size:38px;
+    margin-bottom:35px;
+}
+
+.product-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:20px;
+}
+
+.product-card{
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+
+    transition:0.4s;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+}
+
+.product-card img{
+    width:100%;
+    height: 240px;
+    object-fit:cover;
+}
+
+.product-card h3{
+    padding:15px 15px 5px;
+}
+
+.product-card p{
+    padding:0 15px 15px;
+    color:#555;
+}
+.product-card h3{
+    font-size:18px;
+}
+
+.product-card p{
+    font-size:15px;
+}
+
+body{
+    background:#f3f4f6;
+}
+
+.product-card{
+
+    border-radius:18px;
+
+    background:white;
+
+    transition:0.4s;
+}
+
+.product-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+.btns button{
+
+    padding:10px;
+
+    font-size:13px;
+}
+
+.product-card button{
+    width:90%;
+
+    margin:0 5% 20px;
+
+    padding:12px;
+
+    border:none;
+
+    background:#111827;
+    color:white;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+}
+
+.product-card button:hover{
+    background:gold;
+    color:black;
+}
+
+/* FOOTER */
+
+.footer{
+    background:#111827;
+    color:white;
+
+    text-align:center;
+
+    padding:40px;
+}
+
+.footer h2{
+    margin-bottom:10px;
+}
+
+.footer p{
+    margin-bottom:20px;
+}
+
+.footer a{
+    color:gold;
+    text-decoration:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .hero-content h1{
+        font-size:40px;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+
+    .products{
+        padding:30px;
+    }
+}
+/* SEARCH */
+
+.search-box{
+    width:320px;
+    background:white;
+    padding:12px 18px;
+
+    border-radius:30px;
+
+    display:flex;
+    align-items:center;
+}
+
+.search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+
+    margin-left:10px;
+}
+
+/* NAV ICONS */
+
+.nav-icons{
+    display:flex;
+    gap:25px;
+}
+
+.icon-box{
+
+    position:relative;
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    width:40px;
+    height:40px;
+}
+
+.icon-box i{
+    font-size:20px;
+    margin-bottom:5px;
+}
+
+.cart-count,
+.wishlist-count{
+
+    position:absolute;
+
+    top:-8px;
+    right:-8px;
+
+    background:gold;
+
+    color:black;
+
+    width:20px;
+    height:20px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:11px;
+    font-weight:bold;
+}
+
+/* PRODUCT SECTION */
+
+.product-section{
+    margin-bottom:80px;
+}
+
+.product-section h2{
+    font-size:40px;
+    margin-bottom:30px;
+}
+
+
+
+.product-card{
+    position:relative;
+    overflow:hidden;
+}
+
+.btns{
+
+    position:absolute;
+
+    bottom:12px;
+    left:10px;
+    right:10px;
+
+    display:flex;
+    gap:10px;
+
+    opacity:0;
+
+    transition:0.4s;
+}
+
+.product-card:hover .btns{
+
+    opacity:1;
+}
+
+.product-card img{
+
+    transition:0.5s;
+}
+
+.product-card:hover img{
+
+    transform:scale(1.08);
+}
+
+/* BUTTON STYLE */
+
+.btns button{
+
+    flex:1;
+
+    padding:10px;
+
+    border:none;
+
+    border-radius:25px;
+
+    background:rgba(17,24,39,0.92);
+
+    color:white;
+
+    font-size:13px;
+
+    cursor:pointer;
+
+    backdrop-filter:blur(5px);
+
+    transition:0.3s;
+}
+
+.btns button:hover{
+
+    background:gold;
+
+    color:black;
+}
+
+/* IMAGE SIZE */
+
+.product-card img{
+
+    width:100%;
+
+    height:240px;
+
+    object-fit:cover;
+
+    display:block;
+}
+
+/* PRODUCT CONTENT */
+
+.product-card h3{
+
+    padding:14px 12px 5px;
+
+    font-size:16px;
+}
+
+.product-card p{
+
+    padding:0 12px 15px;
+
+    font-size:14px;
+
+    color:#555;
+}
+.btns button{
+    flex:1;
+}
+
+/* MODERN EFFECT */
+
+.product-card{
+    position:relative;
+    overflow:hidden;
+}
+
+.product-card img{
+    transition:0.5s;
+}
+
+.product-card:hover img{
+    transform:scale(1.08);
+}
+
+.product-card:hover{
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* SECTION BANNER */
+
+.section-banner{
+
+    width:100%;
+    height:260px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-bottom:35px;
+}
+
+.section-banner img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:0.5s;
+}
+
+.section-banner:hover img{
+
+    transform:scale(1.05);
+}
